@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BriefBridge | AI Project Clarification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">B</span>
+            BriefBridge
+        </a>
+
+        <span class="nav-tag">AI PROJECT ASSISTANT</span>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">✦ TURN IDEAS INTO CLEAR PROJECTS</span>
+
+                <h1>
+                    Great projects begin with
+                    <span>clear requirements.</span>
+                </h1>
+
+                <p>
+                    Describe your project idea. BriefBridge analyses
+                    your requirements, identifies missing details and
+                    helps create a developer-ready project brief.
+                </p>
+
+                <a href="#workspace" class="primary-button">
+                    Start Your Project →
+                </a>
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-card">
+                    <div class="visual-top">
+                        <span>PROJECT ANALYSIS</span>
+                        <span class="status-dot">● Ready</span>
+                    </div>
+
+                    <div class="visual-icon">✧</div>
+                    <h3>From vague idea</h3>
+                    <p>To a structured project plan.</p>
+
+                    <div class="visual-line"></div>
+
+                    <div class="visual-item">✓ Confirmed requirements</div>
+                    <div class="visual-item">✦ Missing information</div>
+                    <div class="visual-item">? Clarification questions</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features">
+            <div>
+                <span>01</span>
+                <h3>Analyse</h3>
+                <p>Understand the project description.</p>
+            </div>
+
+            <div>
+                <span>02</span>
+                <h3>Clarify</h3>
+                <p>Identify missing and unclear details.</p>
+            </div>
+
+            <div>
+                <span>03</span>
+                <h3>Generate</h3>
+                <p>Create a structured project brief.</p>
+            </div>
+        </section>
+
+        <!-- Project Submission -->
+        <section class="workspace" id="workspace">
+            <div class="section-heading">
+                <span class="eyebrow">LET'S GET STARTED</span>
+                <h2>Tell us about your project</h2>
+                <p>Start with whatever details you have. We'll help you clarify the rest.</p>
+            </div>
+
+            <form id="projectForm" class="project-form">
+
+                <label for="title">Project title</label>
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Example: College Event Management System"
+                    required
+                >
+
+                <label for="category">Project category</label>
+                <select id="category" required>
+                    <option value="">Select a category</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Mobile Application">Mobile Application</option>
+                    <option value="AI and Machine Learning">AI and Machine Learning</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="description">Describe your project idea</label>
+                <textarea
+                    id="description"
+                    rows="6"
+                    placeholder="Explain what you want to build, who will use it and what you expect it to do..."
+                    required
+                ></textarea>
+
+                <div class="form-footer">
+                    <span>✦ Your idea will be analysed by BriefBridge</span>
+                    <button type="submit" class="primary-button">
+                        Analyse My Project →
+                    </button>
+                </div>
+
+                <p id="statusMessage" class="status-message"></p>
+            </form>
+        </section>
+
+        <!-- Analysis Results -->
+        <section id="analysisSection" class="results-section" hidden>
+            <div class="section-heading">
+                <span class="eyebrow">PROJECT INSIGHTS</span>
+                <h2>Your project analysis</h2>
+                <p>Review the requirements identified from your description.</p>
+            </div>
+
+            <div id="analysisResults" class="analysis-grid"></div>
+
+            <button id="continueButton" class="primary-button">
+                Continue to Clarification →
+            </button>
+        </section>
+
+        <!-- Clarification Questions -->
+        <section id="questionsSection" class="results-section" hidden>
+            <div class="section-heading">
+                <span class="eyebrow">NEXT STEP</span>
+                <h2>Let's clarify your project</h2>
+                <p>Answer these questions to complete your requirements.</p>
+            </div>
+
+            <form id="questionsForm">
+                <div id="questionsContainer"></div>
+                <button type="submit" class="primary-button">
+                    Generate Project Brief →
+                </button>
+            </form>
+        </section>
+
+        <!-- Final Brief -->
+        <section id="briefSection" class="results-section" hidden>
+            <div class="section-heading">
+                <span class="eyebrow">YOUR PROJECT DOCUMENT</span>
+                <h2>Final project brief</h2>
+                <p>Your clarified project requirements are ready.</p>
+            </div>
+
+            <div id="finalBrief" class="brief-document"></div>
+
+            <button id="downloadButton" class="primary-button">
+                Download Project Brief ↓
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <a href="#" class="logo">BriefBridge</a>
+        <p>Turning unclear ideas into clear project requirements.</p>
+        <p>© 2026 BriefBridge. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
