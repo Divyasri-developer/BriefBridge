@@ -20,6 +20,7 @@ const groq = process.env.GROQ_API_KEY
 // ==========================================
 
 app.use(express.json({ limit: "1mb" }));
+app.set("trust proxy", 1);
 
 app.use(session({
     secret: process.env.SESSION_SECRET,
