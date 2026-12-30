@@ -4,60 +4,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BriefBridge | AI Project Clarification</title>
+    <title>BriefBridge | Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Navigation -->
+    <!-- Dashboard Navigation -->
     <header class="navbar">
-        <a href="#" class="logo">
+        <a href="home.html" class="logo">
             <span class="logo-icon">B</span>
             BriefBridge
         </a>
 
-        <span class="nav-tag">AI PROJECT ASSISTANT</span>
+        <nav class="dashboard-nav">
+            <a href="#workspace">Home</a>
+            <a href="#dashboardSection">My Projects</a>
+            <a href="#analysisSection">Analysis</a>
+            <a href="#briefSection">Final Brief</a>
+        </nav>
+
+        <div class="nav-right">
+            <span class="nav-tag">AI PROJECT ASSISTANT</span>
+            <span id="userName" class="user-name">Welcome!</span>
+            <button id="logoutButton" class="logout-button" type="button">
+                Logout
+            </button>
+        </div>
     </header>
 
-    <!-- Hero Section -->
     <main>
-        <section class="hero">
-            <div class="hero-content">
-                <span class="eyebrow">✦ TURN IDEAS INTO CLEAR PROJECTS</span>
+
+        <!-- Introduction and Project Form -->
+        <section class="dashboard-main-layout">
+
+            <div class="dashboard-intro">
+                <span class="eyebrow">✦ YOUR AI PROJECT ASSISTANT</span>
 
                 <h1>
-                    Great projects begin with
-                    <span>clear requirements.</span>
+                    Turn your ideas into
+                    <span>clear projects.</span>
                 </h1>
 
                 <p>
-                    Describe your project idea. BriefBridge analyses
-                    your requirements, identifies missing details and
-                    helps create a developer-ready project brief.
+                    BriefBridge analyses your project ideas,
+                    identifies missing requirements and asks
+                    intelligent questions to create a structured,
+                    developer-ready project brief.
                 </p>
 
-                <a href="#workspace" class="primary-button">
-                    Start Your Project →
-                </a>
+                <div class="intro-features">
+                    <p>✓ AI-powered project analysis</p>
+                    <p>✓ Smart clarification questions</p>
+                    <p>✓ Professional project documentation</p>
+                </div>
+
+                <div class="intro-highlight">
+                    Your idea. Our clarity.
+                </div>
             </div>
 
-            <div class="hero-visual">
-                <div class="visual-card">
-                    <div class="visual-top">
-                        <span>PROJECT ANALYSIS</span>
-                        <span class="status-dot">● Ready</span>
+            <div class="dashboard-form-panel" id="workspace">
+                <span class="eyebrow">LET'S GET STARTED</span>
+                <h2>Create Your Project</h2>
+                <p>Tell us what you want to build.</p>
+
+                <form id="projectForm" class="project-form">
+
+                    <label for="title">Project title</label>
+                    <input type="text" id="title"
+                        placeholder="Enter your project title" required>
+
+                    <label for="category">Project category</label>
+                    <select id="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Mobile Application">Mobile Application</option>
+                        <option value="AI and Machine Learning">AI and Machine Learning</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label for="description">Project description</label>
+                    <textarea id="description" rows="6"
+                        placeholder="Describe your project idea..."
+                        required></textarea>
+
+                    <div class="form-footer">
+                        <span>✦ Powered by BriefBridge AI</span>
+                        <button type="submit" class="primary-button">
+                            Analyse My Project →
+                        </button>
                     </div>
 
-                    <div class="visual-icon">✧</div>
-                    <h3>From vague idea</h3>
-                    <p>To a structured project plan.</p>
+                    <p id="statusMessage" class="status-message"></p>
+                </form>
+            </div>
 
-                    <div class="visual-line"></div>
+        </section>
 
-                    <div class="visual-item">✓ Confirmed requirements</div>
-                    <div class="visual-item">✦ Missing information</div>
-                    <div class="visual-item">? Clarification questions</div>
-                </div>
+        <!-- Previous Projects -->
+        <section class="dashboard-section" id="dashboardSection">
+            <div class="section-heading">
+                <span class="eyebrow">YOUR WORKSPACE</span>
+                <h2>My Projects</h2>
+                <p>View and access your previously created projects.</p>
+            </div>
+
+            <div class="projects-heading">
+                <h3>Previously Created Projects</h3>
+                <button id="refreshProjectsButton"
+                    type="button" class="secondary-button">
+                    Refresh
+                </button>
+            </div>
+
+            <div id="projectsList" class="projects-list">
+                <p class="empty-projects">Loading your projects...</p>
             </div>
         </section>
 
@@ -80,53 +142,6 @@
                 <h3>Generate</h3>
                 <p>Create a structured project brief.</p>
             </div>
-        </section>
-
-        <!-- Project Submission -->
-        <section class="workspace" id="workspace">
-            <div class="section-heading">
-                <span class="eyebrow">LET'S GET STARTED</span>
-                <h2>Tell us about your project</h2>
-                <p>Start with whatever details you have. We'll help you clarify the rest.</p>
-            </div>
-
-            <form id="projectForm" class="project-form">
-
-                <label for="title">Project title</label>
-                <input
-                    type="text"
-                    id="title"
-                    placeholder="Example: College Event Management System"
-                    required
-                >
-
-                <label for="category">Project category</label>
-                <select id="category" required>
-                    <option value="">Select a category</option>
-                    <option value="Web Development">Web Development</option>
-                    <option value="Mobile Application">Mobile Application</option>
-                    <option value="AI and Machine Learning">AI and Machine Learning</option>
-                    <option value="Data Science">Data Science</option>
-                    <option value="Other">Other</option>
-                </select>
-
-                <label for="description">Describe your project idea</label>
-                <textarea
-                    id="description"
-                    rows="6"
-                    placeholder="Explain what you want to build, who will use it and what you expect it to do..."
-                    required
-                ></textarea>
-
-                <div class="form-footer">
-                    <span>✦ Your idea will be analysed by BriefBridge</span>
-                    <button type="submit" class="primary-button">
-                        Analyse My Project →
-                    </button>
-                </div>
-
-                <p id="statusMessage" class="status-message"></p>
-            </form>
         </section>
 
         <!-- Analysis Results -->
@@ -164,25 +179,35 @@
         <section id="briefSection" class="results-section" hidden>
             <div class="section-heading">
                 <span class="eyebrow">YOUR PROJECT DOCUMENT</span>
-                <h2>Final project brief</h2>
+                <h2>Final Project Brief</h2>
                 <p>Your clarified project requirements are ready.</p>
             </div>
 
             <div id="finalBrief" class="brief-document"></div>
 
-            <button id="downloadButton" class="primary-button">
-                Download Project Brief ↓
-            </button>
+            <div class="brief-actions">
+                <button id="downloadButton"
+                    class="primary-button" type="button">
+                    Download Project Brief ↓
+                </button>
+
+                <button id="copyButton"
+                    class="secondary-button" type="button">
+                    Copy Brief
+                </button>
+            </div>
         </section>
 
     </main>
 
     <footer>
-        <a href="#" class="logo">BriefBridge</a>
+        <a href="home.html" class="logo">BriefBridge</a>
         <p>Turning unclear ideas into clear project requirements.</p>
         <p>© 2026 BriefBridge. All rights reserved.</p>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
     <script src="script.js"></script>
+
 </body>
 </html>

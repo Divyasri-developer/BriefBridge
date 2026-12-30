@@ -1,0 +1,199 @@
+
+/* =================================
+   BRIEFBRIDGE - DARK VIOLET AUTH
+================================= */
+
+:root {
+    --background: #171329;
+    --card: #211a38;
+    --purple: #8055d9;
+    --purple-dark: #6940bd;
+    --border: #40345e;
+    --white: #ffffff;
+    --text: #d5cde7;
+    --muted: #a99fbe;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #110e20, #211735, #30204e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 440px;
+}
+
+.auth-card {
+    background: var(--card);
+    padding: 40px 35px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+    animation: appear 0.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-card h1 {
+    text-align: center;
+    color: #b99aff;
+    font-size: 32px;
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+.auth-card h2 {
+    text-align: center;
+    color: var(--white);
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+.auth-card label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #e8e0f7;
+    margin-bottom: 8px;
+}
+
+.auth-card input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+    background: #171329;
+    color: white;
+}
+
+.auth-card input::placeholder {
+    color: #8e83a7;
+}
+
+.auth-card input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(128, 85, 217, 0.2);
+}
+
+/* SHOW / HIDE PASSWORD */
+
+.auth-card label:has(#showPassword) {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: normal;
+    color: var(--text);
+    margin: -8px 0 18px;
+    cursor: pointer;
+}
+
+.auth-card input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--purple);
+    cursor: pointer;
+}
+
+/* BUTTON */
+
+.auth-card button {
+    width: 100%;
+    padding: 14px;
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: 0.3s;
+}
+
+.auth-card button:hover {
+    background: var(--purple-dark);
+    transform: translateY(-2px);
+}
+
+.auth-card button:disabled {
+    background: #55466f;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* SUCCESS AND ERROR MESSAGES */
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    color: #77dfb1;
+}
+
+.switch {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.switch a {
+    color: #b99aff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.switch a:hover {
+    text-decoration: underline;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 30px 22px;
+    }
+
+    .auth-card h1 {
+        font-size: 28px;
+    }
+
+    .auth-card h2 {
+        font-size: 22px;
+    }
+}
